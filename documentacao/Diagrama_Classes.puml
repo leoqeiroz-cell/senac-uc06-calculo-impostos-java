@@ -1,0 +1,37 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+interface Imposto {
+  + getDescricao(): String
+  + calcularImposto(): BigDecimal
+}
+
+class Pis {
+  - totalDebito: BigDecimal
+  - totalCredito: BigDecimal
+}
+
+class Ipi {
+  - aliquotaPercentual: BigDecimal
+  - valorProduto: BigDecimal
+  - frete: BigDecimal
+  - seguro: BigDecimal
+  - outrasDespesas: BigDecimal
+}
+
+class Pagamentos {
+  - nomeEmpresa: String
+  - impostos: List<Imposto>
+  + adicionarImposto(imposto: Imposto): void
+  + calcularTotalImpostos(): BigDecimal
+}
+
+class Aplicacao
+class EntradaConsole
+
+Imposto <|.. Pis
+Imposto <|.. Ipi
+Pagamentos "1" o-- "0..*" Imposto
+Aplicacao --> Pagamentos
+Aplicacao --> EntradaConsole
+@enduml
